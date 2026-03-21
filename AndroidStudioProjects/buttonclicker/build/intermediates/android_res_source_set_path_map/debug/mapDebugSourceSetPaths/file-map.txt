@@ -1,0 +1,7 @@
+ru.mirea.goncharovas.buttonclicker-pngs-0 C:\Study2\AndroidStudioProjects\buttonclicker\build\generated\res\pngs\debug
+ru.mirea.goncharovas.buttonclicker-updated_navigation_xml-1 C:\Study2\AndroidStudioProjects\buttonclicker\build\generated\updated_navigation_xml\debug
+ru.mirea.goncharovas.buttonclicker-packageDebugResources-2 C:\Study2\AndroidStudioProjects\buttonclicker\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+ru.mirea.goncharovas.buttonclicker-packageDebugResources-3 C:\Study2\AndroidStudioProjects\buttonclicker\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+ru.mirea.goncharovas.buttonclicker-debug-4 C:\Study2\AndroidStudioProjects\buttonclicker\build\intermediates\merged_res\debug\mergeDebugResources
+ru.mirea.goncharovas.buttonclicker-debug-5 C:\Study2\AndroidStudioProjects\buttonclicker\src\debug\res
+ru.mirea.goncharovas.buttonclicker-main-6 C:\Study2\AndroidStudioProjects\buttonclicker\src\main\res

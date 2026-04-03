@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
@@ -11,8 +12,13 @@
             <option value="$PROJECT_DIR$/app" />
             <option value="$PROJECT_DIR$/app/activitylifecycle" />
             <option value="$PROJECT_DIR$/dialog" />
+            <option value="$PROJECT_DIR$/favoritebook" />
+            <option value="$PROJECT_DIR$/intentapp" />
             <option value="$PROJECT_DIR$/intentfilter" />
             <option value="$PROJECT_DIR$/notificationapp" />
+            <option value="$PROJECT_DIR$/sharer" />
+            <option value="$PROJECT_DIR$/simplefragmentapp" />
+            <option value="$PROJECT_DIR$/systemintentsapp" />
             <option value="$PROJECT_DIR$/toastapp" />
           </set>
         </option>

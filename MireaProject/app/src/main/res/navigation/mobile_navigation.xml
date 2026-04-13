@@ -16,4 +16,11 @@
         android:name="ru.mirea.goncharovas.mireaproject.ui.webview.WebViewFragment"
         android:label="@string/menu_webview"
         tools:layout="@layout/fragment_web_view" />
+
+    <fragment
+        android:id="@+id/nav_background_task"
+        android:name="ru.mirea.goncharovas.mireaproject.FragmentBackgroundTask"
+        android:label="Фоновая задача"
+        tools:layout="@layout/fragment_background_task" />
+
 </navigation>

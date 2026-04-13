@@ -12,5 +12,9 @@
             android:id="@+id/nav_webview"
             android:icon="@android:drawable/ic_menu_view"
             android:title="@string/menu_webview" />
+        <item
+            android:id="@+id/nav_background_task"
+            android:icon="@android:drawable/ic_menu_manage"
+            android:title="Фоновая задача" />
     </group>
 </menu>

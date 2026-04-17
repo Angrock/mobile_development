@@ -22,5 +22,21 @@
         android:name="ru.mirea.goncharovas.mireaproject.FragmentBackgroundTask"
         android:label="Фоновая задача"
         tools:layout="@layout/fragment_background_task" />
+    <fragment
+        android:id="@+id/nav_sensor_task"
+        android:name="ru.mirea.goncharovas.mireaproject.FragmentSensorTask"
+        android:label="Датчик: Компас"
+        tools:layout="@layout/fragment_sensor_task" />
 
+    <fragment
+        android:id="@+id/nav_camera_task"
+        android:name="ru.mirea.goncharovas.mireaproject.FragmentCameraTask"
+        android:label="Камера: Фото-заметка"
+        tools:layout="@layout/fragment_camera_task" />
+
+    <fragment
+        android:id="@+id/nav_mic_task"
+        android:name="ru.mirea.goncharovas.mireaproject.FragmentMicTask"
+        android:label="Микрофон: Уровень звука"
+        tools:layout="@layout/fragment_mic_task" />
 </navigation>

@@ -16,5 +16,17 @@
             android:id="@+id/nav_background_task"
             android:icon="@android:drawable/ic_menu_manage"
             android:title="Фоновая задача" />
+        <item
+            android:id="@+id/nav_sensor_task"
+            android:icon="@android:drawable/ic_menu_compass"
+            android:title="Датчик: Компас" />
+        <item
+            android:id="@+id/nav_camera_task"
+            android:icon="@android:drawable/ic_menu_camera"
+            android:title="Камера: Фото-заметка" />
+        <item
+            android:id="@+id/nav_mic_task"
+            android:icon="@android:drawable/ic_btn_speak_now"
+            android:title="Микрофон: Уровень звука" />
     </group>
 </menu>

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/nav_data">
+    app:startDestination="@+id/nav_profile">
 
     <fragment
         android:id="@+id/nav_data"
@@ -18,10 +18,23 @@
         tools:layout="@layout/fragment_web_view" />
 
     <fragment
+        android:id="@+id/nav_profile"
+        android:name="ru.mirea.goncharovas.mireaproject.FragmentProfile"
+        android:label="Профиль"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/nav_files"
+        android:name="ru.mirea.goncharovas.mireaproject.FragmentFiles"
+        android:label="Работа с файлами"
+        tools:layout="@layout/fragment_files" />
+
+    <fragment
         android:id="@+id/nav_background_task"
         android:name="ru.mirea.goncharovas.mireaproject.FragmentBackgroundTask"
         android:label="Фоновая задача"
         tools:layout="@layout/fragment_background_task" />
+
     <fragment
         android:id="@+id/nav_sensor_task"
         android:name="ru.mirea.goncharovas.mireaproject.FragmentSensorTask"
@@ -39,4 +52,11 @@
         android:name="ru.mirea.goncharovas.mireaproject.FragmentMicTask"
         android:label="Микрофон: Уровень звука"
         tools:layout="@layout/fragment_mic_task" />
+
+    <fragment
+        android:id="@+id/nav_network"
+        android:name="ru.mirea.goncharovas.mireaproject.ui.NetworkFragment.NetworkFragment"
+        android:label="Курсы валют"
+        tools:layout="@layout/fragment_network" />
+
 </navigation>

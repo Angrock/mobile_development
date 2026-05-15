@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         // Настройка Toolbar
-        setSupportActionBar(binding.appBarMain.toolbar);
+        // setSupportActionBar(binding.appBarMain.toolbar);
 
         // Настройка Navigation Drawer
         DrawerLayout drawer = binding.drawerLayout;
@@ -33,7 +33,8 @@ public class MainActivity extends AppCompatActivity {
 
         // Конфигурация верхнего уровня навигации
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_data, R.id.nav_webview)
+                R.id.nav_data, R.id.nav_webview, R.id.nav_profile, R.id.nav_files, R.id.nav_network,
+                R.id.nav_background_task, R.id.nav_sensor_task, R.id.nav_camera_task, R.id.nav_mic_task)
                 .setOpenableLayout(drawer)
                 .build();
 

@@ -21,7 +21,6 @@ public class FragmentSensorTask extends Fragment implements SensorEventListener 
     private Sensor accelerometer;
     private Sensor magnetometer;
 
-    // ✅ Храним последние показания между вызовами onSensorChanged
     private final float[] mGravity = new float[3];
     private final float[] mGeomagnetic = new float[3];
     private boolean hasGravity = false;

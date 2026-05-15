@@ -19,6 +19,7 @@ import java.util.UUID;
 public class FragmentBackgroundTask extends Fragment {
 
     private static final String UNIQUE_WORK_NAME = "mirea_background_task";
+    private static final String KEY_WORK_ID = "work_id"; // для сохранения состояния
 
     private Button btnStartTask;
     private Button btnCancelTask;
@@ -32,28 +33,40 @@ public class FragmentBackgroundTask extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater,
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_background_task,
-                container, false);
+        return inflater.inflate(R.layout.fragment_background_task, container, false);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // Инициализация UI-элементов
         btnStartTask = view.findViewById(R.id.btnStartTask);
         btnCancelTask = view.findViewById(R.id.btnCancelTask);
         progressBar = view.findViewById(R.id.progressBar);
         tvStatus = view.findViewById(R.id.tvStatus);
 
+        // Обработчики кнопок
         btnStartTask.setOnClickListener(v -> startBackgroundTask());
         btnCancelTask.setOnClickListener(v -> cancelBackgroundTask());
 
-        // Наблюдаем за статусом задачи
-        observeWorkStatus();
+        // Восстанавливаем workId после поворота экрана
+        if (savedInstanceState != null && savedInstanceState.containsKey(KEY_WORK_ID)) {
+            workId = UUID.fromString(savedInstanceState.getString(KEY_WORK_ID));
+            observeWorkStatus(); // восстанавливаем наблюдение
+        }
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (workId != null) {
+            outState.putString(KEY_WORK_ID, workId.toString());
+        }
     }
 
     private void startBackgroundTask() {
-        // Входные данные для Worker (опционально)
+        // Входные данные для Worker
         Data inputData = new Data.Builder()
                 .putString(BackgroundTaskWorker.KEY_INPUT_MESSAGE, "Запуск из Fragment")
                 .build();
@@ -61,19 +74,22 @@ public class FragmentBackgroundTask extends Fragment {
         // Настраиваем запрос на выполнение
         OneTimeWorkRequest workRequest = new OneTimeWorkRequest.Builder(BackgroundTaskWorker.class)
                 .setInputData(inputData)
-                .addTag("mirea_task") // для удобной отмены по тегу
+                .addTag("mirea_task")
                 .build();
 
-        workId = workRequest.getId();
+        workId = workRequest.getId(); // ✅ Сначала присваиваем workId
 
-        // Запускаем с уникальным именем (предотвращает дубли)
+        // Запускаем с уникальным именем
         WorkManager.getInstance(requireContext())
                 .enqueueUniqueWork(
                         UNIQUE_WORK_NAME,
-                        ExistingWorkPolicy.KEEP, // не перезапускать, если уже выполняется
+                        ExistingWorkPolicy.KEEP,
                         workRequest
                 );
 
+        observeWorkStatus(); // ✅ Теперь вызываем наблюдение, workId не null
+
+        // Обновляем UI
         tvStatus.setText("Статус: Задача запущена...");
         progressBar.setIndeterminate(true);
         btnStartTask.setEnabled(false);
@@ -82,12 +98,13 @@ public class FragmentBackgroundTask extends Fragment {
     private void cancelBackgroundTask() {
         if (workId != null) {
             WorkManager.getInstance(requireContext()).cancelWorkById(workId);
-            // Или по тегу: .cancelAllWorkByTag("mirea_task");
             tvStatus.setText("Статус: Отмена...");
         }
     }
 
     private void observeWorkStatus() {
+        if (workId == null) return; // ✅ Защита: не наблюдаем, если workId ещё не задан
+
         WorkManager.getInstance(requireContext())
                 .getWorkInfoByIdLiveData(workId)
                 .observe(getViewLifecycleOwner(), new Observer<WorkInfo>() {
@@ -109,7 +126,6 @@ public class FragmentBackgroundTask extends Fragment {
                                 progressBar.setProgress(100);
                                 btnStartTask.setEnabled(true);
 
-                                // Получаем результат из Worker
                                 String result = workInfo.getOutputData()
                                         .getString(BackgroundTaskWorker.KEY_OUTPUT_RESULT);
                                 if (result != null) {

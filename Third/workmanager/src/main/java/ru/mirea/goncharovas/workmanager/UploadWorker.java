@@ -32,10 +32,10 @@ public class UploadWorker extends Worker {
 
         } catch (InterruptedException e) {
             Log.e(TAG, "Задача прервана", e);
-            return Result.failure(); // ← Сообщаем WorkManager о неудаче
+            return Result.failure();
         }
 
         Log.d(TAG, "doWork: задача успешно завершена");
-        return Result.success(); // ← Сообщаем об успехе
+        return Result.success();
     }
 }

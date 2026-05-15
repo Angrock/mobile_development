@@ -29,7 +29,6 @@ public class FragmentCameraTask extends Fragment {
     private FragmentCameraTaskBinding binding;
     private Uri imageUri;
 
-    // ✅ Инициализируем лаунчеры на уровне класса (до onResume/onViewCreated)
     private final ActivityResultLauncher<Intent> cameraLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {

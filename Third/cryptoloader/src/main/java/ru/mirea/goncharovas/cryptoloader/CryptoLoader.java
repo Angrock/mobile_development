@@ -31,14 +31,14 @@ public class CryptoLoader extends AsyncTaskLoader<String> {
     protected void onStartLoading() {
         super.onStartLoading();
         Log.d(TAG, "onStartLoading: начинаем дешифровку");
-        forceLoad(); // ← Обязательно! Иначе loadInBackground не вызовется
+        forceLoad();
     }
 
     @Override
     public String loadInBackground() {
         Log.d(TAG, "loadInBackground: поток = " + Thread.currentThread().getName());
 
-        // Имитация «тяжёлой» операции (по заданию — задержка)
+        // Имитация «тяжёлой» операции
         SystemClock.sleep(2000);
 
         try {

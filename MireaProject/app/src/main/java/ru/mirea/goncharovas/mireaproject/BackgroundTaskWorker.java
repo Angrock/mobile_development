@@ -27,14 +27,11 @@ public class BackgroundTaskWorker extends Worker {
         Log.d(TAG, "Задача запущена с параметром: " + input);
 
         try {
-            // === ВАША ФОНОВАЯ ЛОГИКА ЗДЕСЬ ===
             // Например: загрузка данных, обработка файлов, синхронизация
 
             // Имитация длительной операции
             for (int i = 0; i <= 100; i += 10) {
                 Thread.sleep(200);
-                // setProgressAsync() доступен только в CoroutineWorker (Kotlin)
-                // Для Java можно использовать уведомления или LiveData через базу
             }
 
             // Возвращаем результат

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "429951609088",
+    "project_id": "mireaproject-a7ccd",
+    "storage_bucket": "mireaproject-a7ccd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:429951609088:android:d867831eb067eca2aeebe5",
+        "android_client_info": {
+          "package_name": "ru.mirea.goncharovas.mireaproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8bFXu_UBRMuCvMEJ8JDlmruxSUJI17p8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

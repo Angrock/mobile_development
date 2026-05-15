@@ -20,14 +20,14 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // ===== Работа с главным потоком (по заданию) =====
+        // ===== Работа с главным потоком =====
         TextView infoTextView = binding.textViewResult;
         Thread mainThread = Thread.currentThread();
 
         infoTextView.setText("Имя текущего потока: " + mainThread.getName());
 
-        // Меняем имя потока (подставь свои данные)
-        mainThread.setName("МОЙ НОМЕР ГРУППЫ: БСБО-01-23, НОМЕР ПО СПИСКУ: 15, МОЙ ЛЮБИМЫЙ ФИЛЬМ: Начало");
+        // Меняем имя потока
+        mainThread.setName("МОЙ НОМЕР ГРУППЫ: БСБО-08-23, НОМЕР ПО СПИСКУ: 6, МОЙ ЛЮБИМЫЙ ФИЛЬМ: Оружейный барон");
         infoTextView.append("\nНовое имя потока: " + mainThread.getName());
 
         Log.d(MainActivity.class.getSimpleName(),

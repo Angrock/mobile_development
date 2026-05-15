@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "102042587913",
+    "project_id": "lesson7-7b924",
+    "storage_bucket": "lesson7-7b924.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:102042587913:android:c578cbf37cda0f63c4f9d8",
+        "android_client_info": {
+          "package_name": "ru.mirea.goncharov.firebaseauth"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBx1jKt3yMxOnnjf5T3kQqGhD0Sfn2sfg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

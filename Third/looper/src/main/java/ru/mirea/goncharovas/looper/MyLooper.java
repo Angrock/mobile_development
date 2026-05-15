@@ -43,7 +43,7 @@ public class MyLooper extends Thread {
 
                 try {
                     Log.d(TAG, "Задержка на " + (age * 1000) + " мс...");
-                    Thread.sleep(age * 1000L); // ← ключевая строка задания
+                    Thread.sleep(age * 1000L);
                 } catch (InterruptedException e) {
                     Log.e(TAG, "Прервано", e);
                     Thread.currentThread().interrupt();
